@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from Options import (
     Choice,
     DeathLink,
-    OptionDict,
+    OptionCounter,
     OptionGroup,
     OptionSet,
     PerGameCommonOptions,
@@ -11,6 +11,7 @@ from Options import (
     Toggle,
 )
 from worlds.y2roll.items import trap_item_data_table
+
 from .data.basegame import Y2ROLL_LEVEL_BY_KEY
 
 
@@ -83,7 +84,7 @@ class TrapPercentage(Range):
     default = 0
 
 
-class TrapWeights(OptionDict):
+class TrapWeights(OptionCounter):
     """
     Determines the relative weights of each Trap type, if Trap Percentage is greater than 0.
 
@@ -97,6 +98,8 @@ class TrapWeights(OptionDict):
     - Taunt Trap: Displays various taunts on screen
     """
     display_name = "Trap Weights"
+    valid_keys = trap_item_data_table.keys()
+    min = 0
     default = dict.fromkeys(trap_item_data_table.keys(), 1)
 
 
