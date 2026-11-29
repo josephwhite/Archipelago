@@ -1,7 +1,7 @@
 {
   "game": "Y2ROLL",
   "minimum_ap_version": "0.6.8",
-  "world_version": "0.0.6",
+  "world_version": "0.0.7",
   "authors": ["josephwhite"],
   "supported_base_builds": ["1.3.1"]
 }

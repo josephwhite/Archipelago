@@ -110,13 +110,22 @@ class TrapLink(Toggle):
     display_name = "Trap Link"
 
 
+class KnockbackLink(Toggle):
+    """
+    Toggles KnockbackLink for the player.
+    This implementation does not send it, only receives.
+    """
+    display_name = "Knockback Link"
+
+
 y2roll_options_groups = [
     OptionGroup("Game Options", [
         LevelUnlocks,
         StartingLevelCount,
         IncludeGems,
         IncludeGold,
-        LevelBlacklist
+        LevelBlacklist,
+        KnockbackLink,
     ]),
     OptionGroup("DeathLink Options", [
         Y2ROLLDeathLink
@@ -140,3 +149,4 @@ class Y2ROLLOptions(PerGameCommonOptions):
     trap_percentage: TrapPercentage
     trap_weights: TrapWeights
     trap_link: TrapLink
+    knockback_link: KnockbackLink

@@ -162,6 +162,7 @@ class Y2ROLLWorld(World):
             "trap_percentage",
             "death_link",
             "trap_link",
+            "knockback_link",
         )
         # Options (but modified)
         data["trap_weights"] = self.output_trap_weights()
