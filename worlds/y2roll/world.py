@@ -98,7 +98,7 @@ class Y2ROLLWorld(World):
             random_starting_levels = self.get_random_starting_levels()
             for level in random_starting_levels:
                 precollection_itempool.append(f"{level} - Access")
-        # Progression
+        # World / Level unlocks
         if self.options.level_unlocks == self.options.level_unlocks.option_world:
             for k in world_access_item_data_table.keys():
                 if k in precollection_itempool:
@@ -109,7 +109,7 @@ class Y2ROLLWorld(World):
                 k_level_name = k.removesuffix(" - Access")
                 if k_level_name in self.options.level_blacklist.value:
                     continue
-                if k_level_name in precollection_itempool:
+                if k in precollection_itempool:
                     continue
                 itempool.append(self.create_item(k))
         # Get count of junk needed
